@@ -7,12 +7,14 @@ function valon_albania_retired_templates() {
 }
 
 function valon_retire_albania_pages() {
-    if (get_option('valon_albania_retired_20261202')) return;
+    if (get_option('valon_albania_retired_20261202') === 'all-languages') return;
 
     $pages = get_posts([
         'post_type' => 'page',
         'post_status' => ['publish', 'future'],
         'numberposts' => -1,
+        // Polylang's language query runs before suppress_filters takes effect.
+        'lang' => '',
         'suppress_filters' => true,
         'meta_query' => [[
             'key' => '_wp_page_template',
@@ -27,7 +29,7 @@ function valon_retire_albania_pages() {
         $result = wp_update_post(['ID' => $page->ID, 'post_status' => 'draft'], true);
         if (is_wp_error($result) || !$result) $complete = false;
     }
-    if ($complete) update_option('valon_albania_retired_20261202', gmdate('c'), false);
+    if ($complete) update_option('valon_albania_retired_20261202', 'all-languages', false);
     if (function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
 }
 add_action('init', 'valon_retire_albania_pages', 99);
