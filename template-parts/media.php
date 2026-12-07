@@ -109,7 +109,7 @@ $languages = [
         "Verschiedene Perspektiven. Ein Weg.",
     ),
 ); ?></h2></div></div>
-<div class="media-coverage-grid"><?php foreach ([0, 1, 9, 12, 7, 14] as $index):
+<div class="media-coverage-grid"><?php foreach ([0, 1, 8, 11, 6, 13] as $index):
     $item = $media["press"][$index]; ?>
 <a class="media-coverage-card" href="<?php echo esc_url(
     $item["url"],
@@ -130,7 +130,7 @@ endforeach; ?></div>
         "Zbulo krejt arkivin e mediave",
         "Das ganze Medienarchiv entdecken",
     ),
-); ?> <span>25 ↘</span></summary><div class="media-archive-list"><?php foreach (
+); ?> <span><?php echo count($media["press"]) + count($media["archive_videos"]); ?> ↘</span></summary><div class="media-archive-list"><?php foreach (
      $media["press"]
      as $item
  ): ?><a href="<?php echo esc_url($item["url"]); ?>"><span><?php echo esc_html(
