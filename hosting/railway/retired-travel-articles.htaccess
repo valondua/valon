@@ -1,0 +1,15 @@
+# BEGIN Valon retired Vienna museum articles
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^(?:europe\-tour\-vienna\-museum\-friend|sq/turi\-europe\-vjene\-muze\-me\-dostin|de/europatour\-wien\-museum\-freund|europe\-tour\-ernst\-fuchs\-museum\-3|sq/turi\-europe\-muzeu\-ernst\-fuchs\-3|de/europatour\-ernst\-fuchs\-museum\-3|europe\-tour\-ernst\-fuchs\-museum\-2|sq/turi\-europe\-muzeu\-ernst\-fuchs\-2|de/europatour\-ernst\-fuchs\-museum\-2)/?$ https://www.valonasani.com/ [R=301,L,QSD]
+</IfModule>
+# END Valon retired Vienna museum articles
+
+# BEGIN Valon retired Hamburg articles
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^(?:welcome-hamburg-not-even-thirty-seconds|berlin-to-hamburg-europe-trip|sq/mire-se-vini-hamburg-as-tridhjete-sekonda|sq/prej-berlinit-ne-hamburg|de/willkommen-hamburg-keine-dreissig-sekunden|de/berlin-nach-hamburg-europatour)/?$ https://www.valonasani.com/ [R=301,L,QSD]
+</IfModule>
+# END Valon retired Hamburg articles

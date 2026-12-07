@@ -39,6 +39,10 @@ python3 tools/static-cache-qa.py https://www.valonasani.com
 
 This is a file update in the existing volume: it requires neither a container redeployment nor a mount change. Apache reads `.htaccess` on each request. Test the policy in an isolated Apache/WordPress environment first because `apache2ctl -t` alone does not validate per-directory `.htaccess` files. On a failed public smoke check, restore the saved `.htaccess` atomically with its previous owner/mode. Re-run the installer to verify idempotency after applying; keep the same managed block if WordPress refreshes its own rewrite section.
 
+### Retired travel articles
+
+`retired-travel-articles.htaccess` records the two managed redirect blocks already installed in the persistent WordPress root. They send the 15 owner-selected English, Albanian and German article URLs directly to the homepage with HTTP 301. Keep these blocks outside and before the WordPress rewrite section. Runtime builds and theme updates do not automatically install this fragment or replay the database removals. See [the removal record](../../docs/travel-content-cleanup-20261207.md) for the exact scope, verification and recovery details.
+
 ## Verification and recovery
 
 After a runtime deployment, check Site Health, all three homepages (`/`, `/sq/`, `/de/`), an article, search, REST, sitemap, media, and the authenticated dashboard. Confirm a second anonymous request is served from page cache and object-cache data survives a separate PHP process. Confirm `wp-config.php` and private migration paths return HTTP 403.
